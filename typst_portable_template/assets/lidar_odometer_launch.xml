@@ -1,0 +1,21 @@
+<launch>
+    <node pkg="ros2_laser_scan_matcher" exec="laser_scan_matcher" name="laser_odometer"
+        output="screen">
+        <remap from="scan" to="/scan_raw" />
+        <param name="publish_odom" value="/odom_laser" />
+        <param name="laser_frame" value="laser_link" />
+        <param name="max_iterations" value="10" />
+        <param name="kf_dist_linear" value="0.5" />
+    </node>
+
+    
+
+    <!-- Entries opcionals per fer launch de la resta de serveis del projecte -->
+    <arg name="world" default="$(dirname)/assets/office.world" />
+
+    <include file="$(find-pkg-share kobuki)/launch/simulation.launch.py">
+        <arg name="world" value="$(var world)" />
+    </include>
+
+    <!-- -->
+</launch>
